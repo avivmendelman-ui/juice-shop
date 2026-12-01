@@ -1,0 +1,19 @@
+from flask import Flask, request
+import sqlite3
+
+app = Flask(__name__)
+
+@app.route('/user-profile')
+def get_user():
+    # 1. THE SOURCE: User-controlled input from a GET request
+    username = request.args.get('username')
+
+    db = sqlite3.connect("users.db")
+    cursor = db.cursor()
+
+    # 2. THE VULNERABILITY: String formatting/concatenation
+    # 3. THE SINK: The 'execute' function where the "tainted" data is used
+    query = "SELECT bio, email FROM users WHERE username = '%s'" % username
+    cursor.execute(query) 
+    
+    return cursor.fetchone()
