@@ -1,0 +1,6 @@
+# FAKE AWS CREDENTIALS FOR SCANNER TESTING
+# These are randomly generated and will NOT work with AWS services.
+AWS_ACCESS_KEY_ID = "AKIAV5J7E6P9QEXAMPLE"
+AWS_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+
+password="1234"
